@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eden's Tool Shop – Goldreich Underground Engineering&trade;</title>
+  <style>
+    :root {
+      --ink: #25332b;
+      --muted: #59635b;
+      --accent: #28664d;
+      --line: #dedbd2;
+      --paper: #f7f5f2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .intro {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      letter-spacing: .02em;
+      line-height: 1.1;
+      margin: .4rem 0 1rem;
+    }
+
+    .intro p:last-child {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .shop-map {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+      grid-template-areas:
+        "tbm workstation hard"
+        "soft workstation deep"
+        ". talk .";
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .workstation {
+      grid-area: workstation;
+      position: relative;
+      margin: 0;
+      min-height: 350px;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #24332b;
+      box-shadow: 0 8px 25px rgba(32, 40, 32, .14);
+    }
+
+    .workstation img {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+    }
+
+    .workstation figcaption {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 2.5rem 1.2rem 1rem;
+      color: #fff;
+      background: linear-gradient(transparent, rgba(14, 25, 18, .9));
+      font-weight: 600;
+    }
+
+    .map-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 3px 12px rgba(32, 40, 32, .07);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .map-card:hover, .map-card:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(32, 40, 32, .16);
+    }
+
+    a:focus-visible {
+      outline: 3px solid #bc812e;
+      outline-offset: 3px;
+    }
+
+    .map-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .map-card span {
+      padding: .75rem .85rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .tbm { grid-area: tbm; }
+    .hard { grid-area: hard; }
+    .soft { grid-area: soft; }
+    .deep { grid-area: deep; }
+    .talk { grid-area: talk; }
+
+    .talk {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .talk img {
+      width: 36%;
+      aspect-ratio: 16 / 9;
+    }
+
+    .map-hint {
+      text-align: center;
+      color: var(--muted);
+      margin: 1.2rem 0 3rem;
+    }
+
+    .tool-section {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin: 1rem 0;
+      padding: clamp(1.25rem, 3vw, 2rem);
+      scroll-margin-top: 1rem;
+    }
+
+    .tool-section h2 {
+      font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+      line-height: 1.25;
+      margin: 0 0 .5rem;
+    }
+
+    .tool-section p {
+      color: var(--muted);
+      margin: 0 0 1rem;
+    }
+
+    .tool-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: .75rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .tool-list li {
+      background: #f5f6f2;
+      border-radius: 7px;
+      padding: .85rem 1rem;
+    }
+
+    .tool-list strong, .tool-list small {
+      display: block;
+    }
+
+    .tool-list small {
+      color: var(--muted);
+      margin-top: .2rem;
+    }
+
+    .tool-list a, .back {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .back {
+      display: block;
+      margin-top: 2.5rem;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .shop-map {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+          "workstation workstation"
+          "tbm hard"
+          "soft deep"
+          "talk talk";
+      }
+
+      .workstation {
+        min-height: 0;
+        aspect-ratio: 3 / 2;
+      }
+
+      .talk img { width: 35%; }
+    }
+
+    @media (max-width: 400px) {
+      main { padding-inline: 1rem; }
+      .shop-map { gap: .65rem; }
+      .map-card span { font-size: .9rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .map-card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <p class="eyebrow">Goldreich Underground Engineering&trade;</p>
+      <h1>Eden's Tool Shop</h1>
+      <p>A workshop for underground engineering theory, practical tools and
+        the experience behind them. Choose an area of work to explore.</p>
+    </header>
+
+    <nav class="shop-map" aria-label="Explore the tool shop">
+      <a class="map-card tbm" href="#soft-ground-tbm">
+        <img src="images/softground_tbm.png" alt="">
+        <span>Soft Ground TBM Tunnels →</span>
+      </a>
+      <a class="map-card hard" href="#hard-ground-sem">
+        <img src="images/hardground_sem.png" alt="">
+        <span>Hard Ground SEM Tunnels &amp; Caverns →</span>
+      </a>
+      <a class="map-card soft" href="#soft-ground-sem">
+        <img src="images/softground_sem.png" alt="">
+        <span>Soft Ground SEM Tunnels &amp; Caverns →</span>
+      </a>
+      <a class="map-card deep" href="#deep-excavations">
+        <img src="images/deep_excavations.png" alt="">
+        <span>Deep Excavations →</span>
+      </a>
+      <figure class="workstation">
+        <img src="images/edens_workstation.png" alt="Illustration of Eden's engineering workstation">
+        <figcaption>From the workstation to the underground</figcaption>
+      </figure>
+      <a class="map-card talk" href="#shop-talk">
+        <img src="Eden%27s%20Garage.png" alt="">
+        <span>Shop Talk →</span>
+      </a>
+    </nav>
+    <p class="map-hint">Select an illustration to find its tools and resources.</p>
+
+    <section class="tool-section" id="soft-ground-tbm">
+      <h2>Soft Ground TBM Tunnels</h2>
+      <p>Tools and concepts for mechanized tunnelling, segmental linings and ground movement.</p>
+      <ul class="tool-list">
+        <li><strong>Advanced Displacement-Confinement Method</strong><small><a href="https://github.com/emag-programs/ADCM">ADCM repository</a> · Private; access required</small></li>
+        <li><strong>Segmental lining design</strong><small>Planned</small></li>
+        <li><strong>Settlement and building damage</strong><small>Planned</small></li>
+        <li><strong>Face pressure and stability</strong><small>Planned</small></li>
+        <li><strong>Annulus grouting and shield geometry</strong><small>Planned</small></li>
+        <li><strong>Instrumentation and monitoring</strong><small>Planned</small></li>
+      </ul>
+    </section>
+
+    <section class="tool-section" id="hard-ground-sem">
+      <h2>Hard Ground SEM Tunnels &amp; Caverns</h2>
+      <p>Sequential excavation, rock support and ground-structure interaction in rock.</p>
+      <ul class="tool-list">
+        <li><strong>Rock support and excavation analysis</strong><small>Planned</small></li>
+        <li><strong>Numerical modelling</strong><small><a href="https://github.com/emag-programs/T3FEM">T3FEM repository</a> · Private; access required</small></li>
+        <li><strong>Instrumentation and monitoring</strong><small>Planned</small></li>
+      </ul>
+    </section>
+
+    <section class="tool-section" id="soft-ground-sem">
+      <h2>Soft Ground SEM Tunnels &amp; Caverns</h2>
+      <p>Tools for sequential excavation in soft ground, support design and ground movement.</p>
+      <ul class="tool-list">
+        <li><strong>Excavation and support analysis</strong><small>Planned</small></li>
+        <li><strong>Settlement and building damage</strong><small>Planned</small></li>
+        <li><strong>Numerical modelling</strong><small><a href="https://github.com/emag-programs/T3FEM">T3FEM repository</a> · Private; access required</small></li>
+        <li><strong>Instrumentation and monitoring</strong><small>Planned</small></li>
+      </ul>
+    </section>
+
+    <section class="tool-section" id="deep-excavations">
+      <h2>Deep Excavations</h2>
+      <p>Tools and concepts for excavation support, ground movement and monitoring.</p>
+      <ul class="tool-list">
+        <li><strong>Excavation support analysis</strong><small>Planned</small></li>
+        <li><strong>Ground movement and building damage</strong><small>Planned</small></li>
+        <li><strong>Numerical modelling</strong><small><a href="https://github.com/emag-programs/T3FEM">T3FEM repository</a> · Private; access required</small></li>
+        <li><strong>Instrumentation and monitoring</strong><small>Planned</small></li>
+      </ul>
+    </section>
+
+    <section class="tool-section" id="shop-talk">
+      <h2>Shop Talk</h2>
+      <p>Short conversations from the garage, connecting stories and engineering judgement to the theory and tools in the shop.</p>
+      <ul class="tool-list">
+        <li><strong>Videos and conversations</strong><small>Coming soon</small></li>
+      </ul>
+    </section>
+
+    <a class="back" href="index.html">← Back to Home</a>
+  </main>
+</body>
+</html>

@@ -11,6 +11,7 @@ The main company website with information about services and contact details.
 - `index.html` - Home page
 - `about.html` - About page
 - `Contact.html` - Contact information
+- `garage.html` - Eden's Tool Shop, with illustrations and links to tools by underground work category
 - `goldreich_underground_logo_final.png` - Company logo
 - `goldreich_photo.jpg` - Company photo
 
