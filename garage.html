@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eden's Tool Shop – Goldreich Underground Engineering&trade;</title>
+  <title>Analysis Shop – Goldreich Underground Engineering&trade;</title>
   <style>
     :root {
       --ink: #25332b;
@@ -68,9 +68,11 @@
 
     .workstation {
       grid-area: workstation;
+      align-self: center;
+      aspect-ratio: 48 / 35;
       position: relative;
       margin: 0;
-      min-height: 350px;
+      width: 100%;
       overflow: hidden;
       border-radius: 12px;
       background: #24332b;
@@ -82,7 +84,8 @@
       height: 100%;
       position: absolute;
       inset: 0;
-      object-fit: cover;
+      object-fit: contain;
+      object-position: center;
     }
 
     .workstation figcaption {
@@ -220,8 +223,7 @@
       }
 
       .workstation {
-        min-height: 0;
-        aspect-ratio: 3 / 2;
+        aspect-ratio: 48 / 35;
       }
 
       .talk img { width: 35%; }
@@ -242,41 +244,41 @@
   <main>
     <header class="intro">
       <p class="eyebrow">Goldreich Underground Engineering&trade;</p>
-      <h1>Eden's Tool Shop</h1>
-      <p>A workshop for underground engineering theory, practical tools and
+      <h1>Analysis Shop</h1>
+      <p>A workshop for underground engineering first principles, design methods, analysis tools and
         the experience behind them. Choose an area of work to explore.</p>
     </header>
 
     <nav class="shop-map" aria-label="Explore the tool shop">
       <a class="map-card tbm" href="#soft-ground-tbm">
-        <img src="images/softground_tbm.png" alt="">
-        <span>Soft Ground TBM Tunnels →</span>
+        <img src="images/tbm_icon/shield_tbm_8x.png" alt="Soft Ground TBM">
+        <span>Shield Tunnelling →</span>
       </a>
       <a class="map-card hard" href="#hard-ground-sem">
-        <img src="images/hardground_sem.png" alt="">
+        <img src="images/sem_hard_icon/rock_tunnels_8x.png" alt="Hard Ground SEM">
         <span>Hard Ground SEM Tunnels &amp; Caverns →</span>
       </a>
       <a class="map-card soft" href="#soft-ground-sem">
-        <img src="images/softground_sem.png" alt="">
+        <img src="images/sem_soft_icon/softground_sem_8x.png" alt="Soft Ground SEM">
         <span>Soft Ground SEM Tunnels &amp; Caverns →</span>
       </a>
       <a class="map-card deep" href="#deep-excavations">
-        <img src="images/deep_excavations.png" alt="">
+        <img src="images/deep_ex_icon/deep_excavations_8x.png" alt="Deep Excavations">
         <span>Deep Excavations →</span>
       </a>
       <figure class="workstation">
-        <img src="images/edens_workstation.png" alt="Illustration of Eden's engineering workstation">
-        <figcaption>From the workstation to the underground</figcaption>
+        <img src="images/workstation/workstation_3x.png" alt="Illustration of Eden's engineering workstation">
+        <!-- <figcaption>Analysis workstation for underground engineering</figcaption> -->
       </figure>
       <a class="map-card talk" href="#shop-talk">
-        <img src="Eden%27s%20Garage.png" alt="">
+        <img src="images/shop_talk_icon/shop_talk_8x.png" alt="Shop Talk">
         <span>Shop Talk →</span>
       </a>
     </nav>
     <p class="map-hint">Select an illustration to find its tools and resources.</p>
 
     <section class="tool-section" id="soft-ground-tbm">
-      <h2>Soft Ground TBM Tunnels</h2>
+      <h2>Shield Tunnelling</h2>
       <p>Tools and concepts for mechanized tunnelling, segmental linings and ground movement.</p>
       <ul class="tool-list">
         <li><strong>Advanced Displacement-Confinement Method</strong><small><a href="https://github.com/emag-programs/ADCM">ADCM repository</a> · Private; access required</small></li>
