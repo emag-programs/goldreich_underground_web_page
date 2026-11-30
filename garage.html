@@ -57,45 +57,12 @@
 
     .shop-map {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       grid-template-areas:
-        "tbm workstation hard"
-        "soft workstation deep"
-        ". talk .";
+        "tbm hard soft deep"
+        ". talk talk .";
       gap: 1rem;
       align-items: stretch;
-    }
-
-    .workstation {
-      grid-area: workstation;
-      align-self: center;
-      aspect-ratio: 48 / 35;
-      position: relative;
-      margin: 0;
-      width: 100%;
-      overflow: hidden;
-      border-radius: 12px;
-      background: #24332b;
-      box-shadow: 0 8px 25px rgba(32, 40, 32, .14);
-    }
-
-    .workstation img {
-      width: 100%;
-      height: 100%;
-      position: absolute;
-      inset: 0;
-      object-fit: contain;
-      object-position: center;
-    }
-
-    .workstation figcaption {
-      position: absolute;
-      bottom: 0;
-      width: 100%;
-      padding: 2.5rem 1.2rem 1rem;
-      color: #fff;
-      background: linear-gradient(transparent, rgba(14, 25, 18, .9));
-      font-weight: 600;
     }
 
     .map-card {
@@ -125,8 +92,8 @@
     .map-card img {
       display: block;
       width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
+      aspect-ratio: 1;
+      object-fit: contain;
     }
 
     .map-card span {
@@ -148,7 +115,6 @@
 
     .talk img {
       width: 36%;
-      aspect-ratio: 16 / 9;
     }
 
     .map-hint {
@@ -216,14 +182,9 @@
       .shop-map {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-template-areas:
-          "workstation workstation"
           "tbm hard"
           "soft deep"
           "talk talk";
-      }
-
-      .workstation {
-        aspect-ratio: 48 / 35;
       }
 
       .talk img { width: 35%; }
@@ -251,27 +212,23 @@
 
     <nav class="shop-map" aria-label="Explore the tool shop">
       <a class="map-card tbm" href="#soft-ground-tbm">
-        <img src="images/tbm_icon/shield_tbm_8x.png" alt="Soft Ground TBM">
+        <img src="images/analysis_schematics/shield_tbm.svg" alt="Shield TBM cutterhead schematic">
         <span>Shield Tunnelling →</span>
       </a>
       <a class="map-card hard" href="#hard-ground-sem">
-        <img src="images/sem_hard_icon/rock_tunnels_8x.png" alt="Hard Ground SEM">
+        <img src="images/analysis_schematics/hard_ground_sem.svg" alt="Rock tunnel with an arched roof, vertical walls and flat invert">
         <span>Hard Ground SEM Tunnels &amp; Caverns →</span>
       </a>
       <a class="map-card soft" href="#soft-ground-sem">
-        <img src="images/sem_soft_icon/softground_sem_8x.png" alt="Soft Ground SEM">
+        <img src="images/analysis_schematics/soft_ground_sem.svg" alt="Soft-ground SEM tunnel with a curved invert">
         <span>Soft Ground SEM Tunnels &amp; Caverns →</span>
       </a>
       <a class="map-card deep" href="#deep-excavations">
-        <img src="images/deep_ex_icon/deep_excavations_8x.png" alt="Deep Excavations">
+        <img src="images/analysis_schematics/deep_excavation.svg" alt="Deep excavation with three levels of props">
         <span>Deep Excavations →</span>
       </a>
-      <figure class="workstation">
-        <img src="images/workstation/workstation_3x.png" alt="Illustration of Eden's engineering workstation">
-        <!-- <figcaption>Analysis workstation for underground engineering</figcaption> -->
-      </figure>
       <a class="map-card talk" href="#shop-talk">
-        <img src="images/shop_talk_icon/shop_talk_8x.png" alt="Shop Talk">
+        <img src="images/analysis_schematics/shop_talk.svg" alt="Shop Talk table with two chairs and two coffee mugs">
         <span>Shop Talk →</span>
       </a>
     </nav>
