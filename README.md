@@ -10,8 +10,9 @@ The main company website with information about services and contact details.
 **Files:**
 - `index.html` - Home page
 - `about.html` - About page
+- `service-products.html` - Contractor-focused service packages
 - `Contact.html` - Contact information
-- `garage.html` - Eden's Tool Shop, with illustrations and links to tools by underground work category
+- `_drafts/garage.html` - Unpublished draft of the Analysis Shop
 - `goldreich_underground_logo_final.png` - Company logo
 - `goldreich_photo.jpg` - Company photo
 
@@ -54,6 +55,11 @@ A computational project for 3D finite element software for analysis of undergrou
 
 ### For the Web Page
 Simply open `index.html` in a web browser or visit the GitHub Pages URL.
+
+The Service Products page includes a schematic for each package. Animated GIFs
+have matching static SVGs for visitors who prefer reduced motion. Regenerate the
+schematics and animations by running `python generate_analysis_icons.py` from
+`logo_generator/`; publish both files when updating an animated icon.
 
 ### For T3FEM v0
 See the [t3fem_v0/README.md](t3fem_v0/README.md) file for build instructions and usage.

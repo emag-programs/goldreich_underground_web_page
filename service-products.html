@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contractor-focused underground engineering service packages for independent checking, analysis and optimization.">
+  <title>Service Packages – Goldreich Underground Engineering&trade;</title>
+  <style>
+    :root {
+      --ink: #25332b;
+      --muted: #59635b;
+      --accent: #28664d;
+      --line: #dedbd2;
+      --paper: #f7f5f2;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    main { max-width: 1160px; margin: auto; padding: 2rem 1.5rem 4rem; }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 3px solid #bc812e; outline-offset: 3px; }
+    .intro { max-width: 790px; margin: 0 auto 2.5rem; text-align: center; }
+    .eyebrow {
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.1; margin: .4rem 0 1rem; }
+    .intro p:last-child { color: var(--muted); }
+    .package-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: .75rem;
+      margin-bottom: 2rem;
+    }
+    .package-nav a {
+      display: flex;
+      align-items: center;
+      min-height: 4.5rem;
+      padding: .8rem 1rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+    .package-nav a:hover { border-color: var(--accent); }
+    .package {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(190px, 250px);
+      gap: clamp(1.5rem, 4vw, 3rem);
+      align-items: start;
+      margin: 1rem 0;
+      padding: clamp(1.25rem, 3vw, 2rem);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      scroll-margin-top: 1rem;
+    }
+    .package h2 { font-size: clamp(1.4rem, 2.5vw, 1.8rem); line-height: 1.25; margin: 0 0 .6rem; }
+    .package p { margin: 0 0 1rem; }
+    .package ul { margin: 0; padding-left: 1.25rem; }
+    .package li + li { margin-top: .55rem; }
+    .package .analysis-tool {
+      margin: 1rem 0 0;
+      padding: .8rem 1rem;
+      border-left: 3px solid var(--accent);
+      background: var(--paper);
+      font-size: .95rem;
+    }
+    .analysis-tool strong { color: var(--accent); }
+    .tooling-note {
+      max-width: 790px;
+      margin: 1.5rem auto;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+    .visual { margin: 0; }
+    .visual img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+    .visual-placeholder {
+      display: grid;
+      place-items: center;
+      min-height: 190px;
+      aspect-ratio: 1;
+      padding: 1.5rem;
+      border: 1px dashed #9ca99c;
+      background: #f5f6f2;
+      color: var(--muted);
+      font-size: .9rem;
+      text-align: center;
+    }
+    .closing { max-width: 790px; margin: 2.5rem auto 0; text-align: center; }
+    .closing h2 { font-size: 1.4rem; }
+    .closing p { color: var(--muted); }
+    .closing a { font-weight: 700; }
+    .back { display: block; margin-top: 2.5rem; text-align: center; font-weight: 600; }
+    @media (max-width: 760px) {
+      .package-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .package { grid-template-columns: minmax(0, 1fr); }
+      .visual { width: min(100%, 220px); }
+    }
+    @media (max-width: 400px) {
+      main { padding-inline: 1rem; }
+      .package-nav { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <p class="eyebrow">Goldreich Underground Engineering&trade;</p>
+      <h1>Service Products</h1>
+      <p>Standard service packages for independent checking, troubleshooting, analysis and 
+        optimization of underground works. Each draws on practical
+        underground construction experience and in-house design methods and analysis tools,
+        with its scope tailored to the project.</p>
+    </header>
+
+    <nav class="package-nav" aria-label="Service packages">
+      <a href="#tbm">TBM Drive Optimization &rarr;</a>
+      <a href="#sem-tunnels-caverns">SEM Tunnels and Caverns &rarr;</a>
+      <a href="#deep-excavations">Shafts and Deep Excavations &rarr;</a>
+      <a href="#seismic-ssi">Seismic Soil-Structure Interaction &rarr;</a>
+      <a href="#ground-movement">Ground Movement and Impact Assessment &rarr;</a>
+    </nav>
+
+    <section class="package" id="tbm">
+      <div>
+        <p class="eyebrow">01 / Mechanized tunnelling</p>
+        <h2>TBM Drive Optimization</h2>
+        <p>Integrated assessment of machine operation, support and ground response for
+          shield and main beam TBM drives.</p>
+        <ul>
+          <li>Soft-ground face stability and earth pressure assessments.</li>
+          <li>Segmental linings, waterproofing, rock support, adits and opening sets.</li>
+          <li>Advance rate assessments, annulus grout injections and injections around the shield.</li>
+          <li>Contingency plans and stoppages with break-in and break-out sequences.</li>
+          <li>Integrated ground movement assessment and property protection, 
+            including mitigation plans and instrumentation and monitoring of the machine 
+            and ground.</li>
+        </ul>
+        <p class="analysis-tool"><strong>T3FEM&trade;.</strong> A bespoke in-house analytical
+          wrapper code built
+          around the <a href="publications.html#adcm-tust"> Advanced
+          Displacement-Confinement Method (ADCM)</a>. It combines analytical solutions with a
+          pseudo-3D finite-element workflow. It can extend to full-3D interaction studies at
+          portals, shafts, cross passages and other interfaces.</p>
+      </div>
+      <figure class="visual">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="images/analysis_schematics/shield_tbm.svg">
+          <img src="images/analysis_schematics/shield_tbm.gif" alt="Schematic of a rotating shield TBM cutterhead">
+        </picture>
+      </figure>
+    </section>
+
+    <section class="package" id="sem-tunnels-caverns">
+      <div>
+        <p class="eyebrow">02 / Sequential excavation</p>
+        <h2>SEM Tunnels and Caverns</h2>
+        <p>Assessment and optimization of sequential excavation methods for tunnels and caverns
+          in soft ground and rock, including stability, support, construction sequencing and
+          ground response.</p>
+        <ul>
+          <li>Soft-ground face stability and support, and rock excavation stability assessments.</li>
+          <li>Excavation and advance sequencing, heading sizes and geometry, and functional-section optimization.</li>
+          <li>Support design and optimization, including shotcrete and permanent linings,
+            pre-support, ground improvement and rock support.</li>
+          <li>Blast-vibration analysis and assessment of impacts on adjacent buildings,
+            infrastructure and sensitive assets.</li>
+          <li>Integrated ground movement, settlement, property protection, instrumentation and monitoring.</li>
+        </ul>
+        <p class="analysis-tool"><strong>T4FEM&trade;.</strong> A multi-module
+          analysis wrapper code combining 3D finite-element and analytical methods for soft- and
+          hard-ground SEM tunnels and caverns. Its 4D workflow adds the time dimension to 
+          represent excavation sequencing, shotcrete hardening, fully coupled response and long-term performance. Optimization tools
+          support rapid selection of excavation shape, heading size and sequence; innovative
+          analytical pre-support representations keep models efficient for design optimization and
+          construction troubleshooting.</p>
+      </div>
+      <figure class="visual">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="images/analysis_schematics/soft_ground_sem.svg">
+          <img src="images/analysis_schematics/soft_ground_sem.gif"
+               alt="Sequential tunnel excavation: top heading excavation and lining, then invert excavation and lining">
+        </picture>
+      </figure>
+    </section>
+
+    <section class="package" id="deep-excavations">
+      <div>
+        <p class="eyebrow">03 / Excavation support</p>
+        <h2>Shafts and Deep Excavations</h2>
+        <p>Independent analysis and optimization of support of excavation (SOE) for shafts
+          and deep excavations, from construction sequencing through ground and groundwater
+          response.</p>
+        <ul>
+          <li>Sequencing and evaluation of support types and configurations.</li>
+          <li>Wall deflection and ground movement assessments, property protection, instrumentation 
+            and monitoring and mitigation plans.</li>
+          <li>Evaluation of ground loading and deformation mechanisms.</li>
+          <li>Geo-structural 
+            analysis and design checks for temporary and permanent conditions.</li>
+          <li>Groundwater flows, dewatering and waterproofing evaluations.</li>
+        </ul>
+        <p class="analysis-tool"><strong>S3FEM&trade;.</strong> An innovative 
+          3D analysis code applying the Equivalent Pressure Method (EPM)&trade; in a 
+          finite-element workflow that links limit-state design with deformation analysis
+          to accelerate design optimization. Outputs provide coupled ground loading and deformations
+          for the structural design of the SOE system without the need for a full 
+          ground-structure interaction analysis, greatly reducing complexity and 
+          increasing reliability.
+          </p>
+      </div>
+      <figure class="visual">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="images/analysis_schematics/deep_excavation.svg">
+          <img src="images/analysis_schematics/deep_excavation.gif"
+               alt="Retaining walls followed by three stages of excavation and strut installation">
+        </picture>
+      </figure>
+    </section>
+
+    <section class="package" id="seismic-ssi">
+      <div>
+        <p class="eyebrow">04 / Seismic analysis</p>
+        <h2>Underground Structure 3SI Analysis and Mitigation</h2>
+        <p>Seismic soil-structure interaction (3SI) analysis and assessment of mitigation
+          options, using in-house methods tailored to underground structures.</p>
+        <ul>
+          <li>Pseudo-static and nonlinear time-history models.</li>
+          <li>Application of performance-based design (PBD) principles to underground structures.</li>
+          <li>Assessment of seismic response and mitigation options.</li>
+        </ul>
+        <p class="analysis-tool"><strong>D3FEM&trade;.</strong> A nonlinear
+          time-history analysis code for the dynamic response of underground structures. It
+          includes a custom constitutive model, MC-GQH, combining Mohr-Coulomb (MC) and 
+          the advanced GQ/H model to capture realistic soil dynamic behavior. The code
+          is written to maximize computational efficiency by focusing on the critical
+          aspects of the response as applicable to underground structures, 
+          such as soil hysteretic damping, cumulative shear strains, structural 
+          joints and connections, and governing deformation modes.</p>
+      </div>
+      <figure class="visual">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="images/analysis_schematics/seismic_3si.svg">
+          <img src="images/analysis_schematics/seismic_3si.gif"
+               alt="Schematic of an underground box structure swaying laterally, with curved side walls">
+        </picture>
+      </figure>
+    </section>
+
+    <section class="package" id="ground-movement">
+      <div>
+        <p class="eyebrow">05 / Asset protection</p>
+        <h2>Ground Movement and Impact Assessment</h2>
+        <p>Assess how ground movements from tunnelling, shaft sinking, portal construction
+          and other underground excavations affect existing utilities, buildings and other
+          surface infrastructure, including where the effects of multiple excavations overlap.</p>
+        <ul>
+          <li>Map predicted settlement and lateral movement against asset locations and elevations.</li>
+          <li>Assess utility response, identify sections most at risk and design utility
+            protection and mitigation measures.</li>
+          <li>Assess potential building impacts and identify where specialist structural
+            input is needed. Building mitigation design remains with the structural engineer.</li>
+        </ul>
+        <p class="analysis-tool"><strong>U3SET&trade;.</strong> A GIS-based workflow
+          that builds on various in-house analysis modules integrated into a single 3D 
+          ground movement model for asset impact on surface and subsurface infrastructure. 
+          The analysis includes filtering of impacted assets and evaluation of mitigation 
+          measures for affected infrastructure, allowing for informed estimation of potential 
+          impacts and mitigation costs. </p>
+      </div>
+      <figure class="visual">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="images/analysis_schematics/ground_movement.svg">
+          <img src="images/analysis_schematics/ground_movement.gif"
+               alt="Ground movement contours spreading outward from a circular excavation as one utility above it bends toward the opening">
+        </picture>
+      </figure>
+    </section>
+
+    <p class="tooling-note">The finite-element tools build on open source codes such as the powerful 
+      and versatile Kratos Multiphysics (https://kratosmultiphysics.github.io/) solver,
+      Gmsh (https://gmsh.info/) for geometry and meshing, and ParaView (https://www.paraview.org/)
+      for visualization and results interrogation.  QGIS (https://qgis.org/) is the 
+      binding ingredient, underpinning the U3SET&trade; workflow.</p>
+
+    <section class="closing">
+      <h2>Discuss your project</h2>
+      <p>Packages provide a starting point; the scope and deliverables are defined for each
+        engagement. The company reviews and optimizes designs prepared by others and does not
+        act as Engineer of Record for complete designs. See <a href="about.html">About the Company</a>
+        for professional responsibility and scope.</p>
+      <a href="Contact.html">Contact us about a service package &rarr;</a>
+    </section>
+    <a class="back" href="index.html">&larr; Back to Home</a>
+  </main>
+</body>
+</html>
